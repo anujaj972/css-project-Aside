@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSAP Aside + Services</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Open Sans',sans-serif;
+  background:#f4f4f4;
+}
+
+
+.toggle-btn{
+  position:fixed;
+  top:12px;
+  left:12px;
+  z-index:1200;
+  background:#000;
+  color:#fff;
+  border:none;
+  padding:10px 14px;
+  font-size:22px;
+  cursor:pointer;
+  border-radius:4px;
+}
+
+
+aside{
+  width:260px;
+  height:100vh;
+  background:#000;
+  color:#fff;
+  padding:30px 20px;
+  position:fixed;
+  top:0;
+  left:0;
+  display:flex;
+  flex-direction:column;
+  z-index:1100;
+}
+
+
+.aside-item{
+  opacity:0;
+}
+
+
+aside h1{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+aside p{
+  font-size:13px;
+  color:#aaa;
+  margin-bottom:30px;
+}
+
+aside ul{
+  list-style:none;
+}
+
+aside ul li{
+  margin-bottom:15px;
+}
+
+aside ul li a{
+  color:#ccc;
+  text-decoration:none;
+  text-transform:uppercase;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+aside ul li a:hover{
+  color:#fff;
+}
+
+.aside-icons{
+  margin-top:auto;
+  display:flex;
+  gap:15px;
+}
+
+.aside-icons a{
+  color:#fff;
+  font-size:22px;
+}
+
+.aside-footer{
+  font-size:12px;
+  color:#aaa;
+  margin-top:10px;
+}
+
+
+main{
+  margin-left:260px;
+  width:calc(100% - 260px);
+  padding:60px;
+  background:#fff;
+  transition:.4s;
+}
+
+main.full{
+  margin-left:0;
+  width:100%;
+}
+
+
+.about-text{
+  max-width:1000px;
+  margin:0 auto 70px;
+  text-align:center;
+}
+
+.about-text img{
+  width:100%;
+  height:70vh;
+  object-fit:cover;
+  margin-bottom:40px;
+  border-radius:8px;
+}
+
+.about-text h2{
+  font-size:36px;
+  margin-bottom:25px;
+}
+
+.about-text p{
+  font-size:16px;
+  color:#8a97a6;
+  line-height:1.9;
+  margin-bottom:20px;
+}
+
+
+.about-cards{
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+
+.card{
+  border:1px solid #eaeaea;
+  padding:35px 30px;
+  transition:.3s;
+  background:#fff;
+}
+
+.card:hover{
+  box-shadow:0 12px 25px rgba(0,0,0,.08);
+  transform:translateY(-5px);
+}
+
+.card ion-icon{
+  font-size:40px;
+  color:#1abc9c;
+  margin-bottom:20px;
+}
+
+.card h3{
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.card p{
+  font-size:15px;
+  color:#777;
+  line-height:1.6;
+}
+
+
+@media(max-width:992px){
+  .about-cards{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  aside{
+    transform:translateX(-260px);
+  }
+  main{
+    margin-left:0;
+    width:100%;
+    padding:30px 16px;
+  }
+  .about-cards{
+    grid-template-columns:1fr;
+  }
+  .about-text img{
+    height:40vh;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<button class="toggle-btn" id="toggleBtn">✖</button>
+
+
+<aside id="aside">
+  <br><br>
+  <p>Another free html5 bootstrap 4 template by <a href="https://uicookies.com/" style="color: white;">uiCookies</a> </p>
+
+
+  <ul>
+    <li class="aside-item"><a href="./home.html"><ion-icon name="home-outline"></ion-icon> Home</a></li>
+    <li class="aside-item"><a href="./about.html"><ion-icon name="person-outline"></ion-icon> About</a></li>
+    <li class="aside-item"><a href="./services.html"><ion-icon name="construct-outline"></ion-icon> Services</a></li>
+    <li class="aside-item"><a href="./portfolio.html"><ion-icon name="images-outline"></ion-icon> Portfolio</a></li>
+    <li class="aside-item"><a href="./contact.html"><ion-icon name="call-outline"></ion-icon> Contact</a></li>
+  </ul>
+
+  <div class="aside-icons aside-item">
+    <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+    <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+    <a href="#"><ion-icon name="logo-dribbble"></ion-icon></a>
+  </div>
+
+  <p>© 2017 <a href="https://uicookies.com/" style="color: white;">uiCookies:Aside.</a><br>
+All Rights Reserved.</p>
+</aside>
+
+
+<main id="main">
+
+  <div class="about-text">
+    <img src="https://uicookies.com/demo/theme/aside/images/img_bg_1.jpg">
+    <h2>Services</h2>
+    <p>
+      The Big Oxmox advised her not to do so, because there were thousands of bad
+      Commas, wild Question Marks and devious Semikoli, but the Little Blind Text
+      didn’t listen. She packed her seven versalia, put her initial into the belt
+      and made herself on the way.
+    </p>
+
+    <p>
+      When she reached the first hills of the Italic Mountains, she had a last
+      view back on the skyline of her hometown Bookmarksgrove, the headline of
+      Alphabet Village and the subline of her own road, the Line Lane.
+      Pityful a rethoric question ran over her cheek, then she continued her way.
+    </p>
+  </div>
+
+  <div class="about-cards">
+    <div class="card">
+      <ion-icon name="thumbs-up-outline"></ion-icon>
+      <h3>Free Bootstrap 4</h3>
+      <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+    </div>
+
+    <div class="card">
+      <ion-icon name="code-slash-outline"></ion-icon>
+      <h3>Web Development</h3>
+      <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+    </div>
+
+    <div class="card">
+      <ion-icon name="people-outline"></ion-icon>
+      <h3>For People Like You</h3>
+      <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+    </div>
+
+    <div class="card">
+      <ion-icon name="navigate-outline"></ion-icon>
+      <h3>Free Bootstrap 4</h3>
+      <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+    </div>
+
+    <div class="card">
+      <ion-icon name="desktop-outline"></ion-icon>
+      <h3>Web Development</h3>
+      <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+    </div>
+
+    <div class="card">
+      <ion-icon name="create-outline"></ion-icon>
+      <h3>For People Like You</h3>
+      <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+    </div>
+  </div>
+</main>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const aside = document.getElementById("aside");
+const main = document.getElementById("main");
+const btn = document.getElementById("toggleBtn");
+
+let open = true;
+
+function animateAside(){
+  gsap.fromTo(".aside-item",
+    { x:-60, opacity:0 },
+    { x:0, opacity:1, duration:0.6, stagger:0.12, ease:"power3.out" }
+  );
+}
+
+animateAside();
+
+btn.onclick = () => {
+  if(open){
+    gsap.to(aside,{ x:-260, duration:0.45 });
+    main.classList.add("full");
+    btn.textContent="☰";
+  }else{
+    gsap.to(aside,{
+      x:0,
+      duration:0.45,
+      onComplete:animateAside
+    });
+    main.classList.remove("full");
+    btn.textContent="✖";
+  }
+  open = !open;
+};
+</script>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</body>
+</html>

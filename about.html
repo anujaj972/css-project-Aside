@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aside | GSAP Responsive</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Open Sans',sans-serif;
+  background:#fff;
+  color:#333;
+}
+
+
+.toggle-btn{
+  position:fixed;
+  top:12px;
+  left:12px;
+  z-index:1000;
+  background:black;
+  color:white;
+  border:none;
+  padding:10px 14px;
+  font-size:22px;
+  cursor:pointer;
+  border-radius:4px;
+}
+
+
+aside{
+  width:260px;
+  height:100vh;
+  background:black;
+  color:white;
+  padding:30px 20px;
+  position:fixed;
+  left:0;
+  top:0;
+  display:flex;
+  flex-direction:column;
+  transform:translateX(-260px); 
+}
+
+
+aside h1{ font-size:28px; margin-bottom:10px; }
+aside p{ font-size:13px; color:#aaa; margin-bottom:30px; }
+
+aside ul{ list-style:none; }
+aside ul li{ margin-bottom:15px; }
+
+aside ul li a{
+  color:#ccc;
+  text-decoration:none;
+  text-transform:uppercase;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+aside ul li a:hover,
+aside ul li a.active{ color:white; }
+
+.aside-icons{
+  margin-top:auto;
+  margin-bottom:10px;
+  display:flex;
+  gap:15px;
+}
+
+.aside-icons a{ color:white; font-size:22px; }
+.aside-icons a:hover{ color:#1abc9c; }
+
+.aside-footer{
+  font-size:12px;
+  color:#aaa;
+}
+
+
+main{
+  margin-left:0;
+  width:100%;
+  padding:50px;
+  transition:0.4s;
+}
+
+main.shift{
+  margin-left:260px;
+  width:calc(100% - 260px);
+}
+
+
+.about-img{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.about-img img{
+  width:850px;
+  max-width:100%;
+  border-radius:8px;
+}
+
+.about-content h2{
+  font-size:48px;
+  margin-bottom:25px;
+}
+
+.about-content p{
+  font-size:18px;
+  color:#8a97a6;
+  line-height:1.9;
+  margin-bottom:25px;
+}
+
+
+.team-section{
+  margin-top:60px;
+  text-align:center;
+}
+
+.team-section h2{
+  font-size:36px;
+  margin-bottom:40px;
+}
+
+.team-members{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:30px;
+}
+
+.team-member{
+  width:320px;
+  background:#f9f9f9;
+  border-radius:8px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.team-member:hover{ transform:scale(1.05); }
+
+.team-member img{ width:100%; }
+
+.team-member h3{ margin:15px 0 5px; }
+
+.team-member p{
+  padding:0 15px 20px;
+  font-size:14px;
+  color:#666;
+}
+
+
+@media(max-width:768px){
+  main.shift{
+    margin-left:0;
+    width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<button class="toggle-btn" id="toggleBtn">☰</button>
+
+
+<aside id="aside">
+  <br><br>
+    <p>Another free html5 bootstrap 4 template by <a href="https://uicookies.com/" style="color: white;">uiCookies</a> </p>
+
+  <ul>
+    <li class="aside-item"><a href="./home.html"><ion-icon name="home-outline"></ion-icon> Home</a></li>
+    <li class="aside-item"><a class="active" href="./about.html"><ion-icon name="person-outline"></ion-icon> About</a></li>
+    <li class="aside-item"><a href="./services.html"><ion-icon name="construct-outline"></ion-icon> Services</a></li>
+    <li class="aside-item"><a href="./portfolio.html"><ion-icon name="images-outline"></ion-icon> Portfolio</a></li>
+    <li class="aside-item"><a href="./contact.html"><ion-icon name="call-outline"></ion-icon> Contact</a></li>
+  </ul>
+
+  <div class="aside-icons aside-item">
+    <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+    <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+    <a href="#"><ion-icon name="logo-dribbble"></ion-icon></a>
+  </div>
+
+  <p>© 2017 <a href="https://uicookies.com/" style="color: white;">uiCookies:Aside.</a><br>
+All Rights Reserved.</p>
+</aside>
+
+
+<main id="main">
+  <div class="about-img">
+    <img src="https://uicookies.com/demo/theme/aside/images/img_bg_2.jpg">
+  </div>
+
+  <div class="about-content">
+    <h2>About</h2>
+       <p>
+      Far far away, behind the word mountains, far from the countries Vokalia and
+      Consonantia, there live the blind texts. Separated they live in Bookmarksgrove
+      right at the coast of the Semantics, a large language ocean.
+    </p>
+
+    <p>
+      Even the all-powerful Pointing has no control about the blind texts; it is an
+      almost unorthographic life. One day however a small line of blind text by the
+      name of Lorem Ipsum decided to leave for the far World of Grammar.
+    </p>
+
+    <p>
+      The Big Oxmox advised her not to do so, because there were thousands of bad
+      Commas, wild Question Marks and devious Semikoli, but the Little Blind Text
+      didn’t listen.
+    </p>
+
+    <p>
+      When she reached the first hills of the Italic Mountains, she had a last view
+      back on the skyline of her hometown Bookmarksgrove, then she continued her way.
+    </p>
+  </div>
+
+  
+  <div class="team-section">
+    <h2>The Team</h2>
+    <div class="team-members">
+      <div class="team-member">
+        <img src="https://uicookies.com/demo/theme/aside/images/person_1.jpg" alt="James Carl">
+        <h3>James Carl</h3>
+        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+      </div>
+      <div class="team-member">
+        <img src="https://uicookies.com/demo/theme/aside/images/person_2.jpg" alt="Craig Smith">
+        <h3>Craig Smith</h3>
+        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+      </div>
+      <div class="team-member">
+        <img src="https://uicookies.com/demo/theme/aside/images/person_3.jpg" alt="Peter Wood">
+        <h3>Peter Wood</h3>
+        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const aside = document.getElementById("aside");
+const main = document.getElementById("main");
+const btn = document.getElementById("toggleBtn");
+const items = document.querySelectorAll(".aside-item");
+
+gsap.set(items,{ x:-40, opacity:0 });
+
+let open = false;
+
+btn.addEventListener("click",()=>{
+  if(!open){
+    gsap.to(aside,{ x:0, duration:0.5, ease:"power3.out" });
+    gsap.fromTo(items,
+      { x:-40, opacity:0 },
+      { x:0, opacity:1, duration:0.6, stagger:0.1, delay:0.2 }
+    );
+    main.classList.add("shift");
+    btn.textContent="✖";
+  }else{
+    gsap.to(aside,{ x:-260, duration:0.5, ease:"power3.in" });
+    main.classList.remove("shift");
+    btn.textContent="☰";
+  }
+  open=!open;
+});
+</script>
+
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</body>
+</html>

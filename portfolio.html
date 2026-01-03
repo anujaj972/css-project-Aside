@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aside Layout | GSAP Animation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Open Sans',sans-serif;
+  background:#f4f4f4;
+}
+.section-title h2{
+  padding-left: 300px;
+  font-size: 50px;
+  padding-bottom: 20px;
+}
+
+
+.toggle-btn{
+  position:fixed;
+  top:10px;
+  left:10px;
+  z-index:1000;
+  background:black;
+  color:white;
+  border:none;
+  padding:10px 14px;
+  font-size:22px;
+  cursor:pointer;
+  border-radius:4px;
+}
+
+
+aside{
+  width:260px;
+  height:100vh;
+  background:black;
+  color:black;
+  padding:30px 20px;
+  position:fixed;
+  left:0;
+  top:0;
+  display:flex;
+  flex-direction:column;
+}
+
+
+aside h1{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+aside p{
+  font-size:13px;
+  color:#aaa;
+  margin-bottom:30px;
+}
+
+aside ul{
+  list-style:none;
+}
+
+aside ul li{
+  margin-bottom:15px;
+}
+
+aside ul li a{
+  color:#ccc;
+  text-decoration:none;
+  text-transform:uppercase;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+aside ul li a:hover{
+  color:white;
+}
+
+
+.aside-icons{
+  margin-top:auto;
+  margin-bottom:10px;
+  display:flex;
+  gap:15px;
+}
+
+.aside-icons a{
+  color:white;
+  font-size:22px;
+}
+
+.aside-icons a:hover{
+  color:#1abc9c;
+}
+
+
+.aside-footer{
+  font-size:12px;
+  color:#aaa;
+}
+
+
+main{
+  margin-left:260px;
+  padding:40px;
+  width:calc(100% - 260px);
+  transition:0.4s;
+}
+
+main.full{
+  margin-left:0;
+  width:100%;
+}
+
+
+.image-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:20px;
+}
+
+.img-item{
+  height:260px;
+  overflow:hidden;
+  border-radius:8px;
+}
+
+.img-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.img-item img:hover{
+  transform:scale(1.1);
+  box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+
+@media(max-width:1024px){
+  .image-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  aside{
+    transform:translateX(-260px);
+  }
+  main{
+    margin-left:0;
+    width:100%;
+  }
+  .image-grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+
+<button class="toggle-btn" id="toggleBtn">✖</button>
+
+
+<aside id="aside">
+  <br><br>
+  <p>Another free html5 bootstrap 4 template by <a href="https://uicookies.com/" style="color: white;">uiCookies</a> </p>
+
+
+  <ul>
+    <li class="aside-item"><a href="./home.html"><ion-icon name="home-outline"></ion-icon> Home</a></li>
+    <li class="aside-item"><a href="./about.html"><ion-icon name="person-outline"></ion-icon> About</a></li>
+    <li class="aside-item"><a href="./services.html"><ion-icon name="construct-outline"></ion-icon> Services</a></li>
+    <li class="aside-item"><a href="./portfolio.html"><ion-icon name="images-outline"></ion-icon> Portfolio</a></li>
+    <li class="aside-item"><a href="./contact.html"><ion-icon name="call-outline"></ion-icon> Contact</a></li>
+  </ul>
+
+  <div class="aside-icons aside-item">
+    <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+    <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+    <a href="#"><ion-icon name="logo-dribbble"></ion-icon></a>
+  </div>
+
+  <p>© 2017 <a href="https://uicookies.com/" style="color: white;">uiCookies:Aside.</a><br>
+All Rights Reserved.</p>
+</aside>
+
+
+<main id="main">
+  <div class="section-title">
+    <h2>Portfolio</h2>
+  </div>
+
+  <div class="image-grid">
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_1.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_9.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_16.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_10.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_2.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_11.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_17.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_3.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_4.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_18.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_5.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_6.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_13.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_19.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_7.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_14.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_20.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_8.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_15.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_21.jpg"></div>
+    <div class="img-item"><img src="https://uicookies.com/demo/theme/aside/images/img_12.jpg"></div>
+  </div>
+</main>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const aside = document.getElementById("aside");
+const main = document.getElementById("main");
+const btn = document.getElementById("toggleBtn");
+let open = true;
+
+
+function animateAside(){
+  gsap.fromTo(".aside-item",
+    { x:-60, opacity:0 },
+    { x:0, opacity:1, duration:0.6, stagger:0.12, ease:"power3.out" }
+  );
+}
+animateAside();
+
+
+btn.addEventListener("click",()=>{
+  if(open){
+    gsap.to(aside,{ x:-260, duration:0.5 });
+    main.classList.add("full");
+    btn.textContent="☰";
+  }else{
+    gsap.to(aside,{
+      x:0,
+      duration:0.5,
+      onComplete:animateAside
+    });
+    main.classList.remove("full");
+    btn.textContent="✖";
+  }
+  open=!open;
+});
+
+
+gsap.from(".img-item",{
+  y:120,
+  opacity:0,
+  duration:1,
+  stagger:0.15,
+  ease:"power3.out"
+});
+</script>
+
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</body>
+</html>
